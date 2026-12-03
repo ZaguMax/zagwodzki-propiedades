@@ -1356,6 +1356,29 @@ section[id] {
     flex: 0 1 360px;   /* ancho fijo: no se estira, pero se achica en pantallas chicas */
 }
 
+/* 18. TARJETA ENTERA CLICKEABLE
+   El link del título se "estira" con ::after hasta cubrir toda la tarjeta. */
+.property-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.property-content h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.property-card:hover h3 a {
+    color: var(--color-secondary);
+}
+
+.property-card:focus-within {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
 
 /* 12. RESPONSIVE (celulares y tablets chicas) */
 @media (max-width: 768px) {
