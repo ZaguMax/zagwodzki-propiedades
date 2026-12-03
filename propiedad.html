@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedad - Zagwodzki Propiedades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                Zagwodzki Propiedades
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="propiedades.html" class="active">Propiedades</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="container detail" id="detalle">
+
+            <nav class="breadcrumb" aria-label="Ruta">
+                <a href="index.html">Inicio</a> /
+                <a href="propiedades.html">Propiedades</a> /
+                <span id="crumb"></span>
+            </nav>
+
+            <div class="detail__layout">
+
+                <!-- Columna principal -->
+                <div class="detail__main">
+
+                    <!-- Galería: fotos y videos -->
+                    <div class="gallery">
+                        <div class="gallery__stage">
+                            <div class="gallery__slide" id="slide"></div>
+                            <button class="gallery__btn gallery__btn--prev" id="prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                            <button class="gallery__btn gallery__btn--next" id="next" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+                            <span class="gallery__counter" id="counter"></span>
+                        </div>
+                        <div class="gallery__thumbs" id="thumbs"></div>
+                    </div>
+
+                    <!-- Título y dirección -->
+                    <div class="detail__header">
+                        <span class="tag-inline" id="tag"></span>
+                        <h1 id="title"></h1>
+                        <p class="property-address" id="address"></p>
+                    </div>
+
+                    <!-- Datos principales -->
+                    <div class="facts" id="facts"></div>
+
+                    <h2>Descripción</h2>
+                    <p class="detail__text" id="description"></p>
+
+                    <h2>Características</h2>
+                    <ul class="features-list" id="features"></ul>
+
+                    <h2 data-mapa>Ubicación</h2>
+                    <div class="map" data-mapa>
+                        <iframe id="map" title="Mapa de la propiedad" loading="lazy"></iframe>
+                    </div>
+                    <p class="map-links" data-mapa>
+                        <a id="map-big" href="#" target="_blank" rel="noopener"><i class="fas fa-expand"></i> Ver mapa más grande</a>
+                        <a id="map-route" href="#" target="_blank" rel="noopener"><i class="fas fa-route"></i> Cómo llegar</a>
+                    </p>
+                </div>
+
+                <!-- Columna lateral: precio y consulta -->
+                <aside class="detail__side">
+                    <div class="price-card">
+                        <div class="price-card__price" id="price"></div>
+                        <div class="price-card__expensas" id="expensas"></div>
+
+                        <a id="whatsapp" href="#" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+                        </a>
+
+                        <form class="contact-form">
+                            <h3>Enviar consulta</h3>
+                            <input type="text" placeholder="Nombre" required>
+                            <input type="email" placeholder="Correo Electrónico" required>
+                            <input type="tel" placeholder="Teléfono">
+                            <textarea placeholder="Me interesa esta propiedad..." required></textarea>
+                            <button type="submit" class="btn">Enviar</button>
+                        </form>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer-col">
+                    <h4>Zagwodzki Propiedades</h4>
+                    <p>Tu partner confiable en bienes raíces. Ofrecemos el mejor servicio y asesoría para que encuentres la propiedad ideal.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="propiedades.html">Propiedades</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#">Compra y Venta</a></li>
+                        <li><a href="#">Alquileres</a></li>
+                        <li><a href="#">Administración</a></li>
+                        <li><a href="#">Tasaciones</a></li>
+                        <li><a href="#">Asesoría Jurídica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Suscríbete</h4>
+                    <p>Recibe las últimas propiedades y noticias en tu correo.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Zagwodzki Propiedades. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+    <script src="propiedad.js"></script>
+</body>
+</html>

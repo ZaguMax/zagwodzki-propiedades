@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administración - Zagwodzki Propiedades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo"><i class="fas fa-home"></i> Panel de administración</a>
+            <div class="admin-user" id="usuario" hidden>
+                <span id="usuario-email"></span>
+                <button class="btn btn-outline btn-small" id="salir">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container admin-main">
+
+        <!-- ============ LOGIN ============ -->
+        <section class="login-card" id="login">
+            <h1>Iniciar sesión</h1>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="Correo electrónico" required autocomplete="username">
+                <input type="password" id="login-pass" placeholder="Contraseña" required autocomplete="current-password">
+                <button type="submit" class="btn">Entrar</button>
+                <p class="admin-msg" id="login-msg"></p>
+            </form>
+        </section>
+
+        <!-- ============ LISTA ============ -->
+        <section id="vista-lista" hidden>
+            <div class="admin-bar">
+                <h1>Propiedades</h1>
+                <button class="btn" id="nueva"><i class="fas fa-plus"></i> Nueva propiedad</button>
+            </div>
+            <p class="admin-msg" id="lista-msg"></p>
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Propiedad</th>
+                            <th>Operación</th>
+                            <th>Precio</th>
+                            <th>Publicada</th>
+                            <th>Portada</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============ FORMULARIO ============ -->
+        <section id="vista-form" hidden>
+            <div class="admin-bar">
+                <h1 id="form-titulo">Nueva propiedad</h1>
+                <button class="btn btn-outline" id="volver"><i class="fas fa-arrow-left"></i> Volver</button>
+            </div>
+
+            <form id="form" class="admin-form">
+                <div class="form-grid">
+                    <label>Operación
+                        <select name="operacion" required>
+                            <option>Venta</option>
+                            <option>Alquiler</option>
+                        </select>
+                    </label>
+                    <label>Tipo
+                        <select name="tipo" required>
+                            <option>Casa</option>
+                            <option>Departamento</option>
+                            <option>PH</option>
+                            <option>Terreno</option>
+                            <option>Local</option>
+                            <option>Oficina</option>
+                        </select>
+                    </label>
+
+                    <label class="span-2">Título
+                        <input type="text" name="titulo" required placeholder="Ej: Casa de 4 ambientes con jardín">
+                    </label>
+
+                    <label>Precio
+                        <input type="number" name="precio" min="0" step="any" required>
+                    </label>
+                    <label>Moneda
+                        <select name="moneda">
+                            <option>USD</option>
+                            <option>ARS</option>
+                        </select>
+                    </label>
+                    <label>Expensas ($, opcional)
+                        <input type="number" name="expensas" min="0" step="any">
+                    </label>
+
+                    <label>Dirección
+                        <input type="text" name="direccion">
+                    </label>
+                    <label>Zona / Localidad
+                        <input type="text" name="zona">
+                    </label>
+
+                    <label>Latitud
+                        <input type="number" name="lat" step="any" placeholder="-34.6646">
+                    </label>
+                    <label>Longitud
+                        <input type="number" name="lng" step="any" placeholder="-58.7281">
+                    </label>
+                    <p class="hint span-2">Para sacar las coordenadas: en Google Maps, clic derecho sobre la propiedad y copiar los números (el primero es la latitud y el segundo la longitud).</p>
+
+                    <label>Dormitorios<input type="number" name="dormitorios" min="0"></label>
+                    <label>Baños<input type="number" name="banos" min="0"></label>
+                    <label>Ambientes<input type="number" name="ambientes" min="0"></label>
+                    <label>Cocheras<input type="number" name="cochera" min="0"></label>
+                    <label>Sup. total (m²)<input type="number" name="sup_total" min="0" step="any"></label>
+                    <label>Sup. cubierta (m²)<input type="number" name="sup_cubierta" min="0" step="any"></label>
+                    <label>Antigüedad<input type="text" name="antiguedad" placeholder="Ej: 5 años, A estrenar"></label>
+
+                    <label class="span-2">Descripción
+                        <textarea name="descripcion" rows="5"></textarea>
+                    </label>
+                    <label class="span-2">Características (separadas por coma)
+                        <input type="text" name="caracteristicas" placeholder="Pileta, Parrilla, Jardín, Cochera">
+                    </label>
+
+                    <label class="check span-2">
+                        <input type="checkbox" name="publicada" checked> Publicada (visible en la web)
+                    </label>
+                    <label class="check span-2">
+                        <input type="checkbox" name="destacada"> Destacada en la portada (máximo 3)
+                    </label>
+                </div>
+
+                <!-- Fotos y videos -->
+                <h2>Fotos y videos</h2>
+                <p class="hint">La primera foto es la portada. Podés reordenar con las flechas. Máximo 50 MB por archivo.</p>
+
+                <div class="media-tools">
+                    <label class="btn btn-outline btn-small">
+                        <i class="fas fa-upload"></i> Subir archivos
+                        <input type="file" id="archivos" accept="image/*,video/mp4,video/webm" multiple hidden>
+                    </label>
+                    <div class="youtube-add">
+                        <input type="text" id="youtube-url" placeholder="Link de YouTube (opcional)">
+                        <button type="button" class="btn btn-outline btn-small" id="youtube-btn">Agregar</button>
+                    </div>
+                </div>
+
+                <ul class="media-list" id="media-list"></ul>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn" id="guardar">Guardar propiedad</button>
+                    <button type="button" class="btn btn-outline" id="cancelar">Cancelar</button>
+                </div>
+                <p class="admin-msg" id="form-msg"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

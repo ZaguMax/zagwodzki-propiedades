@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades - Zagwodzki Propiedades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                Zagwodzki Propiedades
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="propiedades.html" class="active">Propiedades</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Nuestras Propiedades</h1>
+                <p>Casas y departamentos en venta y alquiler.</p>
+            </div>
+        </section>
+
+        <section class="container section-block">
+            <form class="filters" onsubmit="return false">
+                <label>Operación
+                    <select id="f-operacion">
+                        <option value="">Todas</option>
+                        <option>Venta</option>
+                        <option>Alquiler</option>
+                    </select>
+                </label>
+                <label>Tipo
+                    <select id="f-tipo">
+                        <option value="">Todos</option>
+                        <option>Casa</option>
+                        <option>Departamento</option>
+                        <option>PH</option>
+                        <option>Terreno</option>
+                        <option>Local</option>
+                        <option>Oficina</option>
+                    </select>
+                </label>
+                <label>Dormitorios
+                    <select id="f-dormitorios">
+                        <option value="">Todos</option>
+                        <option value="1">1 o más</option>
+                        <option value="2">2 o más</option>
+                        <option value="3">3 o más</option>
+                        <option value="4">4 o más</option>
+                    </select>
+                </label>
+                <button type="button" class="btn btn-outline" id="f-limpiar">Limpiar</button>
+            </form>
+
+            <p class="results-count" id="resultados">Cargando propiedades...</p>
+            <div class="properties" id="lista"></div>
+            <p class="empty-state" id="vacio" hidden>No hay propiedades con esos filtros.</p>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>¿No encuentras lo que buscas?</h2>
+                <p>Cuéntanos qué necesitas y te ayudamos a encontrarlo.</p>
+                <a href="contacto.html" class="btn">Contáctanos</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer-col">
+                    <h4>Zagwodzki Propiedades</h4>
+                    <p>Tu partner confiable en bienes raíces. Ofrecemos el mejor servicio y asesoría para que encuentres la propiedad ideal.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="propiedades.html">Propiedades</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#">Compra y Venta</a></li>
+                        <li><a href="#">Alquileres</a></li>
+                        <li><a href="#">Administración</a></li>
+                        <li><a href="#">Tasaciones</a></li>
+                        <li><a href="#">Asesoría Jurídica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Suscríbete</h4>
+                    <p>Recibe las últimas propiedades y noticias en tu correo.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Zagwodzki Propiedades. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+    <script src="propiedades.js"></script>
+</body>
+</html>

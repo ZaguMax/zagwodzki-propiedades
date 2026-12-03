@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Zagwodzki Propiedades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-home"></i>
+                Zagwodzki Propiedades
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="propiedades.html">Propiedades</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1>Contacto</h1>
+                <p>Escríbenos y te respondemos a la brevedad.</p>
+            </div>
+        </section>
+
+        <section class="container section-block">
+            <div class="contact__grid">
+                <div class="contact-info">
+                    <h3>Información de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Constituyentes #731, Merlo, Buenos Aires</p>
+                    <p><i class="fas fa-phone"></i> +54 116359 9314</p>
+                    <p><i class="fas fa-envelope"></i> info@zagwodzkipropiedades.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 9:00 am - 6:00 pm</p>
+                    <p><i class="fas fa-clock"></i> Sábados: 9:00 am - 1:00 pm</p>
+
+                    <a href="https://wa.me/5491163599314" class="btn btn-whatsapp" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Escribinos por WhatsApp
+                    </a>
+
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form">
+                    <input type="text" placeholder="Nombre Completo" required>
+                    <input type="email" placeholder="Correo Electrónico" required>
+                    <input type="tel" placeholder="Teléfono">
+                    <select required>
+                        <option value="" disabled selected>Motivo de la consulta</option>
+                        <option>Quiero comprar</option>
+                        <option>Quiero alquilar</option>
+                        <option>Quiero vender o alquilar mi propiedad</option>
+                        <option>Tasación</option>
+                        <option>Otro</option>
+                    </select>
+                    <textarea placeholder="Tu Mensaje" required></textarea>
+                    <button type="submit" class="btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="container section-block">
+            <div class="section-title">
+                <h2>Dónde Estamos</h2>
+            </div>
+            <div class="map">
+                <iframe title="Mapa de la inmobiliaria" loading="lazy"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=-58.74%2C-34.675%2C-58.715%2C-34.655&amp;layer=mapnik&amp;marker=-34.6646%2C-58.7281"></iframe>
+            </div>
+        </section>
+
+        <section class="faq container section-block">
+            <div class="section-title">
+                <h2>Preguntas Frecuentes</h2>
+            </div>
+            <details>
+                <summary>¿Cómo coordino una visita?</summary>
+                <p>Escríbenos por WhatsApp o completa el formulario indicando la propiedad que te interesa y te proponemos un horario.</p>
+            </details>
+            <details>
+                <summary>¿Qué documentación necesito para alquilar?</summary>
+                <p>Te explicamos los requisitos según la propiedad. Consúltanos y te enviamos el detalle.</p>
+            </details>
+            <details>
+                <summary>¿Hacen tasaciones?</summary>
+                <p>Sí. Si quieres vender o alquilar, coordinamos una visita para tasar tu propiedad.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer-col">
+                    <h4>Zagwodzki Propiedades</h4>
+                    <p>Tu partner confiable en bienes raíces. Ofrecemos el mejor servicio y asesoría para que encuentres la propiedad ideal.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="propiedades.html">Propiedades</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#">Compra y Venta</a></li>
+                        <li><a href="#">Alquileres</a></li>
+                        <li><a href="#">Administración</a></li>
+                        <li><a href="#">Tasaciones</a></li>
+                        <li><a href="#">Asesoría Jurídica</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Suscríbete</h4>
+                    <p>Recibe las últimas propiedades y noticias en tu correo.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu correo electrónico" required>
+                        <button type="submit" class="btn">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Zagwodzki Propiedades. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
