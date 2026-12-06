@@ -1421,3 +1421,17 @@ section[id] {
     
 
 }
+
+
+/* 19. LOGO */
+.logo img {
+    display: block;
+    height: 48px;
+    width: auto;
+}
+
+@media (max-width: 768px) {
+    .logo img {
+        height: 40px;   /* mantiene el alto del header en 70px, que es donde arranca el menú móvil */
+    }
+}

@@ -1,7 +1,5 @@
 /* ==========================================================
-   CONEXIÓN CON SUPABASE + funciones compartidas
-   La clave "publishable" es pública: puede estar en el código.
-   NUNCA pongas acá la clave "secret" o "service_role".
+    CONEXIÓN CON SUPABASE + funciones compartidas
    ========================================================== */
 
 const SUPABASE_URL = "https://qotwujaqpqejdxngynoh.supabase.co";
