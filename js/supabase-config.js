@@ -1,0 +1,61 @@
+/* ==========================================================
+   CONEXIÓN CON SUPABASE + funciones compartidas
+   La clave "publishable" es pública: puede estar en el código.
+   NUNCA pongas acá la clave "secret" o "service_role".
+   ========================================================== */
+
+const SUPABASE_URL = "https://qotwujaqpqejdxngynoh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_RvBerR1ohdot1ObwG5tTrA_26WR81vq";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* Atajo para document.getElementById */
+const $ = (id) => document.getElementById(id);
+
+/* Escapa texto antes de meterlo en innerHTML (evita que un dato
+   con etiquetas HTML rompa o ensucie la página) */
+function esc(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function formatPrice(p) {
+    const monto = Number(p.precio).toLocaleString("es-AR");
+    return `${p.moneda || "USD"} ${monto}${p.periodo ? " " + p.periodo : ""}`;
+}
+
+/* Imagen gris para propiedades sin fotos */
+const SIN_FOTO = "data:image/svg+xml;utf8," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="100%" height="100%" fill="#ecf0f1"/><text x="50%" y="50%" fill="#999" font-family="sans-serif" font-size="28" text-anchor="middle">Sin foto</text></svg>');
+
+/* Tarjetas de propiedad (las usan el inicio y el listado) */
+function portada(p) {
+    const media = (p.media || []).sort((a, b) => a.orden - b.orden);
+    const foto = media.find((m) => m.tipo === "imagen");
+    if (foto) return foto.url;
+    const yt = media.find((m) => m.tipo === "youtube");
+    if (yt) return `https://img.youtube.com/vi/${yt.url}/hqdefault.jpg`;
+    return SIN_FOTO;
+}
+
+function tarjeta(p) {
+    const datos = [
+        p.dormitorios != null ? `<span><i class="fas fa-bed"></i> ${esc(p.dormitorios)} Hab.</span>` : "",
+        p.banos != null ? `<span><i class="fas fa-bath"></i> ${esc(p.banos)} Baños</span>` : "",
+        p.sup_total != null ? `<span><i class="fas fa-ruler-combined"></i> ${esc(p.sup_total)}m²</span>` : ""
+    ].join("");
+
+    return `
+        <article class="property-card">
+            <div class="property-img">
+                <span class="property-tag">${esc(p.operacion)}</span>
+                <img src="${esc(portada(p))}" alt="${esc(p.titulo)}" loading="lazy">
+            </div>
+            <div class="property-content">
+                <div class="property-price">${esc(formatPrice(p))}</div>
+                <h3><a href="propiedad.html?id=${Number(p.id)}">${esc(p.titulo)}</a></h3>
+                <p class="property-address"><i class="fas fa-map-marker-alt"></i> ${esc([p.direccion, p.zona].filter(Boolean).join(", "))}</p>
+                <div class="property-features">${datos}</div>
+            </div>
+        </article>`;
+}
