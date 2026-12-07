@@ -1682,3 +1682,24 @@ textarea::placeholder {
         transition: none;
     }
 }
+
+
+/* 22. HEADER DEL PANEL DE ADMINISTRACIÓN */
+.admin-title {
+    margin-left: 15px;
+    padding-left: 15px;
+    border-left: 2px solid var(--color-border);
+    color: var(--color-text-light);
+    font-weight: 600;
+}
+
+.admin .header__actions {
+    margin-left: auto;
+}
+
+@media (max-width: 600px) {
+    .admin-title,
+    .admin-user span {
+        display: none;
+    }
+}

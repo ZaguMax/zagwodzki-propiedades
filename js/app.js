@@ -24,33 +24,6 @@ function initMobileMenu() {
     });
 }
 
-/* ---------- Modo oscuro ---------- */
-function initThemeToggle() {
-    const btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-
-    const root = document.documentElement;
-    const icon = btn.querySelector('i');
-
-    // Cambia el atributo de <html>: el CSS redefine las variables de color
-    function aplicar(tema) {
-        const oscuro = tema === 'dark';
-        if (oscuro) root.setAttribute('data-theme', 'dark');
-        else root.removeAttribute('data-theme');
-        icon.className = oscuro ? 'fas fa-sun' : 'fas fa-moon';
-        btn.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-        btn.title = oscuro ? 'Modo claro' : 'Modo oscuro';
-    }
-
-    aplicar(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-
-    btn.addEventListener('click', () => {
-        const nuevo = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        aplicar(nuevo);
-        try { localStorage.setItem('tema', nuevo); } catch (e) {}   // recuerda la elección
-    });
-}
-
 /* ---------- Testimonios con flechas ---------- */
 function initTestimonials() {
     const items = document.querySelectorAll('.testimonial');
@@ -99,6 +72,5 @@ function initTestimonials() {
 /* ---------- Inicio ---------- */
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
-    initThemeToggle();
     initTestimonials();
 });

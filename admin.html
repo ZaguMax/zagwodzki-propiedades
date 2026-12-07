@@ -7,7 +7,7 @@
     <title>Administración - Zagwodzki Propiedades</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
     <script>try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body class="admin">
@@ -18,9 +18,16 @@
                 <img class="logo-light" src="img/logo.png" alt="Zagwodzki Propiedades" width="497" height="120">
                 <img class="logo-dark" src="img/logo-dark.png" alt="" width="497" height="120">
             </a>
-            <div class="admin-user" id="usuario" hidden>
-                <span id="usuario-email"></span>
-                <button class="btn btn-outline btn-small" id="salir">Cerrar sesión</button>
+            <span class="admin-title">Panel de administración</span>
+
+            <div class="header__actions">
+                <div class="admin-user" id="usuario" hidden>
+                    <span id="usuario-email"></span>
+                    <button class="btn btn-outline btn-small" id="salir">Cerrar sesión</button>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+                    <i class="fas fa-moon"></i>
+                </button>
             </div>
         </div>
     </header>
@@ -171,7 +178,8 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="JS/supabase-config.js"></script>
-    <script src="JS/admin.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/tema.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>
