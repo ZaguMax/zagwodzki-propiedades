@@ -1379,6 +1379,94 @@ section[id] {
     outline-offset: 2px;
 }
 
+/* 20. ANIMACIONES DE CARGA */
+
+/* Las tarjetas aparecen subiendo y con fundido, una detrás de otra.
+   "backwards" aplica el estado inicial solo durante la espera, así
+   el efecto hover de las tarjetas sigue funcionando. */
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+}
+
+.property-card {
+    animation: cardIn 0.5s ease backwards;
+}
+
+.property-card:nth-child(1) { animation-delay: 0.00s; }
+.property-card:nth-child(2) { animation-delay: 0.08s; }
+.property-card:nth-child(3) { animation-delay: 0.16s; }
+.property-card:nth-child(4) { animation-delay: 0.24s; }
+.property-card:nth-child(5) { animation-delay: 0.32s; }
+.property-card:nth-child(6) { animation-delay: 0.40s; }
+.property-card:nth-child(7) { animation-delay: 0.48s; }
+.property-card:nth-child(8) { animation-delay: 0.56s; }
+.property-card:nth-child(n+9) { animation-delay: 0.64s; }
+
+/* La foto se funde al terminar de cargar */
+.property-img {
+    background: var(--color-light);
+}
+
+.property-img img {
+    opacity: 0;
+}
+
+.property-img img.cargada {
+    opacity: 1;
+}
+
+/* Tarjetas fantasma mientras llegan los datos */
+@keyframes shimmer {
+    to { background-position: -200% 0; }
+}
+
+.skeleton-card {
+    background: var(--color-white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.properties--centered .skeleton-card {
+    flex: 0 1 360px;
+}
+
+.sk-img {
+    height: 200px;
+}
+
+.sk-body {
+    padding: 20px;
+}
+
+.sk-line {
+    height: 14px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 14px;
+}
+
+.sk-img,
+.sk-line {
+    background: linear-gradient(90deg, #ecf0f1 25%, #f7f9fa 50%, #ecf0f1 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+/* Quien tiene activada la opción "reducir movimiento" no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .property-card,
+    .sk-img,
+    .sk-line {
+        animation: none;
+    }
+
+    .property-img img {
+        opacity: 1;
+        transition: none;
+    }
+}
+
 
 /* 12. RESPONSIVE (celulares y tablets chicas) */
 @media (max-width: 768px) {

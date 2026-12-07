@@ -49,7 +49,7 @@ function tarjeta(p) {
         <article class="property-card">
             <div class="property-img">
                 <span class="property-tag">${esc(p.operacion)}</span>
-                <img src="${esc(portada(p))}" alt="${esc(p.titulo)}" loading="lazy">
+                <img src="${esc(portada(p))}" alt="${esc(p.titulo)}" loading="lazy" onload="this.classList.add('cargada')" onerror="this.classList.add('cargada')">
             </div>
             <div class="property-content">
                 <div class="property-price">${esc(formatPrice(p))}</div>
@@ -58,4 +58,18 @@ function tarjeta(p) {
                 <div class="property-features">${datos}</div>
             </div>
         </article>`;
+}
+
+/* Tarjetas "fantasma" que se muestran mientras llegan los datos */
+function esqueletos(cantidad) {
+    const una = `
+        <div class="skeleton-card" aria-hidden="true">
+            <div class="sk-img"></div>
+            <div class="sk-body">
+                <div class="sk-line" style="width: 40%"></div>
+                <div class="sk-line" style="width: 85%"></div>
+                <div class="sk-line" style="width: 65%"></div>
+            </div>
+        </div>`;
+    return una.repeat(cantidad);
 }

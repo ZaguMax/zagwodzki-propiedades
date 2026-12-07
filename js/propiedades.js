@@ -21,6 +21,8 @@ function aplicarFiltros() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+    $("lista").innerHTML = esqueletos(6);   // mientras carga
+
     const { data, error } = await db
         .from("propiedades")
         .select("*, media(url, tipo, orden)")
@@ -29,6 +31,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (error) {
         console.error(error);
+        $("lista").innerHTML = "";
         $("resultados").textContent = "No pudimos cargar las propiedades. Intentá de nuevo más tarde.";
         return;
     }

@@ -5,6 +5,8 @@
 
 document.addEventListener("DOMContentLoaded", async () => {
     const msg = $("destacadas-msg");
+    msg.hidden = true;
+    $("destacadas").innerHTML = esqueletos(3);   // mientras carga
 
     const { data, error } = await db
         .from("propiedades")
@@ -16,14 +18,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (error) {
         console.error(error);
+        $("destacadas").innerHTML = "";
+        msg.hidden = false;
         msg.textContent = "No pudimos cargar las propiedades. Intentá de nuevo más tarde.";
         return;
     }
     if (data.length === 0) {
+        $("destacadas").innerHTML = "";
+        msg.hidden = false;
         msg.textContent = "Pronto vas a ver acá nuestras propiedades destacadas.";
         return;
     }
 
-    msg.hidden = true;
     $("destacadas").innerHTML = data.map(tarjeta).join("");
 });
