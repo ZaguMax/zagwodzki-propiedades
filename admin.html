@@ -7,14 +7,16 @@
     <title>Administración - Zagwodzki Propiedades</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <script>try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body class="admin">
 
     <header class="header">
         <div class="container header__container">
             <a href="index.html" class="logo">
-                <img src="img/logo.png" alt="Zagwodzki Propiedades" width="497" height="120">
+                <img class="logo-light" src="img/logo.png" alt="Zagwodzki Propiedades" width="497" height="120">
+                <img class="logo-dark" src="img/logo-dark.png" alt="" width="497" height="120">
             </a>
             <div class="admin-user" id="usuario" hidden>
                 <span id="usuario-email"></span>
@@ -169,7 +171,7 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="js/supabase-config.js"></script>
-    <script src="js/admin.js"></script>
+    <script src="JS/supabase-config.js"></script>
+    <script src="JS/admin.js"></script>
 </body>
 </html>

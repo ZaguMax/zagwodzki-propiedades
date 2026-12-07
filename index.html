@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Estilos propios -->
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="CSS/styles.css">
+    <script>try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body>
 
@@ -17,7 +18,8 @@
     <header class="header">
         <div class="container header__container">
             <a href="index.html" class="logo">
-                <img src="img/logo.png" alt="Zagwodzki Propiedades" width="497" height="120">
+                <img class="logo-light" src="img/logo.png" alt="Zagwodzki Propiedades" width="497" height="120">
+                <img class="logo-dark" src="img/logo-dark.png" alt="" width="497" height="120">
             </a>
 
             <nav>
@@ -29,9 +31,14 @@
                 </ul>
             </nav>
 
-            <button class="mobile-menu-btn" aria-label="Abrir menú">
-                <i class="fas fa-bars"></i>
-            </button>
+            <div class="header__actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -116,7 +123,10 @@
                     <h2>Opiniones de Nuestros Clientes</h2>
                 </div>
 
-                <blockquote class="testimonial">
+                <div class="testimonial-slider">
+                    <button class="slider-btn slider-btn--prev" aria-label="Opinión anterior"><i class="fas fa-chevron-left"></i></button>
+                    <div class="testimonial-track">
+                        <blockquote class="testimonial activo">
                     <p class="testimonial__text">"Zagwodzki Propiedades me ayudó a encontrar la casa de mis sueños. Su equipo fue muy profesional y siempre estuvo pendiente de todas mis necesidades."</p>
                     <p class="testimonial__author">- María González</p>
                 </blockquote>
@@ -125,6 +135,9 @@
                     <p class="testimonial__text">"Vendí mi apartamento en tiempo récord y a un excelente precio. Recomiendo totalmente sus servicios."</p>
                     <p class="testimonial__author">- Carlos Mendoza</p>
                 </blockquote>
+                    </div>
+                    <button class="slider-btn slider-btn--next" aria-label="Opinión siguiente"><i class="fas fa-chevron-right"></i></button>
+                </div>
             </div>
         </section>
 
@@ -212,8 +225,8 @@
 
     <!-- Script propio -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="js/supabase-config.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/inicio.js"></script>
+    <script src="JS/supabase-config.js"></script>
+    <script src="JS/app.js"></script>
+    <script src="JS/inicio.js"></script>
 </body>
 </html>
