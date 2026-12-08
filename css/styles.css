@@ -1703,3 +1703,29 @@ textarea::placeholder {
         display: none;
     }
 }
+
+
+/* 23. CONSENTIMIENTO DE SUSCRIPCIÓN Y AVISO DE LOS FORMULARIOS */
+.newsletter-form .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.newsletter-form .consent input {
+    width: auto;
+    margin: 3px 0 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: var(--color-secondary);
+}
+
+.form-hint {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+}

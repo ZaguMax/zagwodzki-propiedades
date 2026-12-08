@@ -4,7 +4,7 @@
    y completa la plantilla. Requiere supabase-config.js
    ========================================================== */
 
-const WHATSAPP = "5491163599314";   // número de la inmobiliaria (con código de país)
+const WHATSAPP = WHATSAPP_NUMERO;   // el número se cambia en js/consultas.js
 
 /* ---------- Datos de la propiedad ---------- */
 function fillInfo(p) {
@@ -156,5 +156,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     fillInfo(p);
     fillMap(p);
     fillWhatsapp(p);
+    window.propiedadActual = { titulo: p.titulo, precio: formatPrice(p), url: location.href };   // lo usa consultas.js
     initGallery(media);
 });
