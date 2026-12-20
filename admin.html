@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="css/styles.css?v=202612202100">
+    <link rel="stylesheet" href="css/styles.css?v=202612202200">
     <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body class="admin">
@@ -158,6 +158,11 @@
                 <h2>Fotos y videos</h2>
                 <p class="hint">La primera foto es la portada. Podés reordenar con las flechas. Máximo 50 MB por archivo.</p>
 
+                <label class="check-marca">
+                    <input type="checkbox" id="marca-agua" checked>
+                    Agregar marca de agua con el logo a las fotos nuevas (se estampa al guardar y no se puede sacar después)
+                </label>
+
                 <div class="media-tools">
                     <label class="btn btn-outline btn-small">
                         <i class="fas fa-upload"></i> Subir archivos
@@ -236,9 +241,9 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="js/supabase-config.js?v=202612202100"></script>
-    <script src="js/tema.js?v=202612202100"></script>
-    <script src="js/encuadre.js?v=202612202100"></script>
-    <script src="js/admin.js?v=202612202100"></script>
+    <script src="js/supabase-config.js?v=202612202200"></script>
+    <script src="js/tema.js?v=202612202200"></script>
+    <script src="js/encuadre.js?v=202612202200"></script>
+    <script src="js/admin.js?v=202612202200"></script>
 </body>
 </html>

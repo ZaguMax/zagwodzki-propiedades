@@ -4,6 +4,7 @@
    - Listado, alta, edición y baja de propiedades
    - Subida de fotos y videos a Storage (bucket "fotos")
    - Encuadre de cada foto (js/encuadre.js; se guarda en media.encuadre)
+   - Marca de agua con el logo (centro, translúcida), estampada en cada foto nueva al subirla
    Requiere supabase-config.js y haber corrido supabase/02-admin.sql
    ========================================================== */
 
@@ -127,25 +128,64 @@ async function borrarArchivos(urls) {
     if (rutas.length) await db.storage.from(BUCKET).remove(rutas);
 }
 
-/* Achica las fotos del celular (suelen pesar 5-10 MB) a un máximo de 1600 px
-   y las convierte a WebP, que pesa bastante menos que JPG con la misma calidad.
-   Si el navegador no sabe guardar WebP, usa JPG. Si el resultado pesa más que
-   la foto original, se sube la original. */
-function achicarImagen(file, max = 1600) {
+/* Logo para la marca de agua (versión clara, se lee bien sobre fotos). Se carga una sola vez. */
+let logoMarca = null;
+function cargarLogoMarca() {
+    if (!logoMarca) {
+        logoMarca = new Promise((resolve) => {
+            const logo = new Image();
+            logo.onload = () => resolve(logo);
+            logo.onerror = () => resolve(null);   // sin logo, la foto se sube sin marca
+            logo.src = "img/logo-dark.png";
+        });
+    }
+    return logoMarca;
+}
+
+/* Pega el logo en el centro de la foto, translúcido (30%) y de casi la mitad del ancho
+   (45%). Lleva una sombra muy suave para que no se pierda sobre cielos o paredes blancas.
+   Para ajustarlo se cambian estos tres valores. */
+const MARCA_OPACIDAD = 0.3;
+const MARCA_ANCHO = 0.45;      // fracción del ancho de la foto
+const MARCA_SOMBRA = 0.7;      // opacidad de la sombra (se multiplica por la de la marca)
+
+function estamparMarca(ctx, logo, ancho, alto) {
+    const w = Math.round(ancho * MARCA_ANCHO);
+    const h = Math.round(w * (logo.height / logo.width));
+    ctx.save();
+    ctx.globalAlpha = MARCA_OPACIDAD;
+    ctx.shadowColor = `rgba(0, 0, 0, ${MARCA_SOMBRA})`;
+    ctx.shadowBlur = Math.max(4, Math.round(w * 0.03));
+    ctx.drawImage(logo, Math.round((ancho - w) / 2), Math.round((alto - h) / 2), w, h);
+    ctx.restore();
+}
+
+/* Achica las fotos del celular (suelen pesar 5-10 MB) a un máximo de 1600 px,
+   les pone la marca de agua (si está tildada) y las convierte a WebP, que pesa
+   bastante menos que JPG con la misma calidad. Si el navegador no sabe guardar
+   WebP, usa JPG. Sin marca de agua, si el resultado pesa más que la foto
+   original se sube la original. */
+async function achicarImagen(file, max = 1600) {
+    if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
+    const conMarca = $("marca-agua").checked;
+    const logo = conMarca ? await cargarLogoMarca() : null;
+
     return new Promise((resolve) => {
-        if (!file.type.startsWith("image/") || file.type === "image/gif") return resolve(file);
         const img = new Image();
         img.onload = () => {
             const escala = Math.min(1, max / Math.max(img.width, img.height));
             const canvas = document.createElement("canvas");
             canvas.width = Math.round(img.width * escala);
             canvas.height = Math.round(img.height * escala);
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             URL.revokeObjectURL(img.src);
+            if (logo) estamparMarca(ctx, logo, canvas.width, canvas.height);
 
             canvas.toBlob((webp) => {
                 if (webp && webp.type === "image/webp") {
-                    return resolve(webp.size < file.size || escala < 1 ? webp : file);
+                    // con marca siempre se sube la foto procesada (la original no la tiene)
+                    return resolve(logo || webp.size < file.size || escala < 1 ? webp : file);
                 }
                 // Navegador sin soporte de WebP (devuelve PNG): se prueba con JPG
                 canvas.toBlob((jpg) => resolve(jpg || file), "image/jpeg", 0.85);

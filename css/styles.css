@@ -2711,3 +2711,19 @@ body.sin-scroll {
 .enc-acciones .enc-gap {
     flex: 1;
 }
+
+/* Casilla de la marca de agua (panel de administración) */
+.check-marca {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    cursor: pointer;
+}
+
+.check-marca input {
+    margin-top: 3px;
+    flex-shrink: 0;
+}
