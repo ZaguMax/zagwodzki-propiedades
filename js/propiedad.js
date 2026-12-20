@@ -244,22 +244,33 @@ function mostrarNoEncontrada(mensaje) {
 
 /* ---------- Inicio ---------- */
 
-/* El id viene en la ruta (/propiedad/12-casa-en-merlo) o, en los links
-   viejos, como ?id=12 */
-function idDeLaUrl() {
-    const m = location.pathname.match(/\/propiedad\/(\d+)/);
-    if (m) return Number(m[1]);
-    return Number(new URLSearchParams(location.search).get("id"));
+/* El id viene al final de la ruta (/propiedad/casa-en-merlo-12), al principio en
+   los links viejos (/propiedad/12-casa-en-merlo) o como ?id=12 en los más viejos.
+   Devuelve los ids posibles, en orden de prioridad. */
+function idsDeLaUrl() {
+    const ids = [];
+    const m = location.pathname.match(/\/propiedad\/([^/?#]+)/);
+    if (m) {
+        const texto = decodeURIComponent(m[1]);
+        const final = texto.match(/(?:^|-)(\d+)$/);
+        const inicio = texto.match(/^(\d+)(?:-|$)/);
+        if (final) ids.push(Number(final[1]));
+        if (inicio) ids.push(Number(inicio[1]));
+    } else {
+        ids.push(Number(new URLSearchParams(location.search).get("id")));
+    }
+    return [...new Set(ids)].filter(Boolean);
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-    const id = idDeLaUrl();
-    if (!id) return mostrarNoEncontrada("No encontramos esa propiedad");
+    const ids = idsDeLaUrl();
+    if (ids.length === 0) return mostrarNoEncontrada("No encontramos esa propiedad");
 
     // Si el servidor ya mandó los datos (functions/propiedad/[id].js) no hace falta pedirlos de nuevo
-    let p = window.__PROP__ && window.__PROP__.id === id ? window.__PROP__ : null;
+    let p = window.__PROP__ && ids.includes(window.__PROP__.id) ? window.__PROP__ : null;
 
-    if (!p) {
+    for (const id of ids) {
+        if (p) break;
         // Pide a la base de datos la propiedad y sus fotos/videos
         const { data, error } = await db
             .from("propiedades")
@@ -272,9 +283,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.error(error);
             return mostrarNoEncontrada("No pudimos cargar la propiedad. Intentá de nuevo más tarde.");
         }
-        if (!data) return mostrarNoEncontrada("No encontramos esa propiedad");
-        p = data;
+        if (data) p = data;
     }
+    if (!p) return mostrarNoEncontrada("No encontramos esa propiedad");
 
     const media = (p.media || [])
         .sort((a, b) => a.orden - b.orden)

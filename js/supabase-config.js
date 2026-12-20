@@ -31,10 +31,11 @@ function slug(texto) {
         .replace(/-+$/g, "");
 }
 
-/* Dirección de la ficha de una propiedad: /propiedad/12-casa-en-merlo */
+/* Dirección de la ficha de una propiedad: /propiedad/casa-en-merlo-12
+   (el número del final es el que identifica la propiedad) */
 function urlPropiedad(p) {
     const s = slug(p.titulo);
-    return `/propiedad/${Number(p.id)}${s ? "-" + s : ""}`;
+    return `/propiedad/${s ? s + "-" : ""}${Number(p.id)}`;
 }
 
 function formatPrice(p) {

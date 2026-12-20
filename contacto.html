@@ -18,10 +18,14 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Zagwodzki Propiedades">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- Tipografía: Montserrat (geométrica, parecida a la del logo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="css/styles.css?v=202612202013">
-    <script>try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+    <link rel="stylesheet" href="css/styles.css?v=202612201840">
+    <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body>
 
@@ -37,7 +41,7 @@
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="propiedades.html">Propiedades</a></li>
                     <li><a href="nosotros.html">Nosotros</a></li>
-                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                    <li><a href="contacto.html" class="btn nav-cta active">Contacto</a></li>
                 </ul>
             </nav>
 
@@ -45,7 +49,7 @@
                 <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
                     <i class="fas fa-moon"></i>
                 </button>
-                <button class="mobile-menu-btn" aria-label="Abrir menú">
+                <button class="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -55,7 +59,8 @@
     <main>
         <section class="page-hero">
             <div class="container">
-                <h1>Contacto</h1>
+                <p class="eyebrow eyebrow--light"><span class="bar"></span>Contacto</p>
+                <h1>Hablemos</h1>
                 <p>Escríbenos y te respondemos a la brevedad.</p>
             </div>
         </section>
@@ -101,7 +106,8 @@
 
         <section class="container section-block">
             <div class="section-title">
-                <h2>Dónde Estamos</h2>
+                <p class="eyebrow"><span class="bar"></span>Ubicación</p>
+                <h2>Dónde estamos</h2>
             </div>
             <div class="map">
                 <iframe title="Mapa de la inmobiliaria" loading="lazy"
@@ -111,7 +117,8 @@
 
         <section class="faq container section-block">
             <div class="section-title">
-                <h2>Preguntas Frecuentes</h2>
+                <p class="eyebrow"><span class="bar"></span>Ayuda</p>
+                <h2>Preguntas frecuentes</h2>
             </div>
             <details>
                 <summary>¿Cómo coordino una visita?</summary>
@@ -132,7 +139,7 @@
         <div class="container">
             <div class="footer__grid">
                 <div class="footer-col">
-                    <h4>Zagwodzki Propiedades</h4>
+                    <img src="img/logo-dark.png" alt="Zagwodzki Propiedades" class="footer__logo" width="497" height="120">
                     <p>Una inmobiliaria cercana, para ayudarte a encontrar el lugar donde querés estar.</p>
                 </div>
                 <div class="footer-col">
@@ -167,13 +174,13 @@
                 </div>
             </div>
             <div class="copyright">
-                <p>&copy; 2023 Zagwodzki Propiedades. Todos los derechos reservados.</p>
+                <p>&copy; 2026 Zagwodzki Propiedades. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
 
-    <script src="js/tema.js?v=202612202013"></script>
-    <script src="js/consultas.js?v=202612202013"></script>
-    <script src="js/app.js?v=202612202013"></script>
+    <script src="js/tema.js?v=202612201840"></script>
+    <script src="js/consultas.js?v=202612201840"></script>
+    <script src="js/app.js?v=202612201840"></script>
 </body>
 </html>

@@ -38,7 +38,20 @@ export function slug(texto) {
 
 export function rutaPropiedad(p) {
     const s = slug(p.titulo);
-    return `/propiedad/${Number(p.id)}${s ? "-" + s : ""}`;
+    return `/propiedad/${s ? s + "-" : ""}${Number(p.id)}`;
+}
+
+/* Ids posibles dentro de la última parte de la ruta.
+   Nueva:  casa-en-merlo-12  (el id va al final)
+   Vieja:  12-casa-en-merlo  (el id va al principio; se sigue aceptando y redirige) */
+export function idsDeRuta(segmento) {
+    const texto = String(segmento ?? "");
+    const ids = [];
+    const final = texto.match(/(?:^|-)(\d+)$/);
+    const inicio = texto.match(/^(\d+)(?:-|$)/);
+    if (final) ids.push(parseInt(final[1], 10));
+    if (inicio && !ids.includes(parseInt(inicio[1], 10))) ids.push(parseInt(inicio[1], 10));
+    return ids.filter((n) => n > 0);
 }
 
 export function esc(texto) {

@@ -14,7 +14,7 @@
    JavaScript del navegador intenta cargarla por su cuenta.
    ========================================================== */
 import {
-    SITIO, NOMBRE, supabaseGet, rutaPropiedad, esc, precioTexto,
+    SITIO, NOMBRE, supabaseGet, rutaPropiedad, idsDeRuta, esc, precioTexto,
     imagenes, descripcionCorta, datosEstructurados, paginaEstatica
 } from "../_lib/propiedades.js";
 
@@ -29,18 +29,26 @@ async function noEncontrada(env, url) {
 export async function onRequestGet({ request, params, env }) {
     const url = new URL(request.url);
     const crudo = Array.isArray(params.id) ? params.id[0] : params.id;
-    const id = parseInt(crudo, 10);
-    if (!id || id < 1) return noEncontrada(env, url);
+    const candidatos = idsDeRuta(crudo);
+    if (candidatos.length === 0) return noEncontrada(env, url);
 
-    // 1. Buscar la propiedad (solo si está publicada)
+    // 1. Buscar la propiedad (solo si está publicada). Se prueba primero el id del final
+    //    de la ruta y, si esa ficha no coincide con la dirección, el del principio (links viejos).
     let p = null;
     let consultaFallo = false;
-    try {
-        const filas = await supabaseGet(env,
-            `propiedades?select=*,media(*)&id=eq.${id}&publicada=eq.true&limit=1`);
-        p = filas[0] || null;
-    } catch (e) {
-        consultaFallo = true;
+    for (const id of candidatos) {
+        let fila = null;
+        try {
+            const filas = await supabaseGet(env,
+                `propiedades?select=*,media(*)&id=eq.${id}&publicada=eq.true&limit=1`);
+            fila = filas[0] || null;
+        } catch (e) {
+            consultaFallo = true;
+            break;
+        }
+        if (!fila) continue;
+        if (url.pathname === rutaPropiedad(fila)) { p = fila; break; }   // coincidencia exacta
+        if (!p) p = fila;                                               // si no, se redirigirá a la canónica
     }
 
     const pagina = await paginaEstatica(env, url.origin, "/propiedad.html");

@@ -6,12 +6,14 @@
 function initMobileMenu() {
     const btn = document.querySelector('.mobile-menu-btn');
     const menu = document.querySelector('.nav-menu');
+    if (!btn || !menu) return;
     const icon = btn.querySelector('i');
 
     function toggleMenu() {
-        menu.classList.toggle('active');
+        const abierto = menu.classList.toggle('active');
         icon.classList.toggle('fa-bars');
         icon.classList.toggle('fa-times');
+        btn.setAttribute('aria-expanded', abierto);
     }
 
     btn.addEventListener('click', toggleMenu);
@@ -69,8 +71,37 @@ function initTestimonials() {
     iniciar();
 }
 
+/* ---------- Aparición al hacer scroll ---------- */
+/* Los bloques con clase "reveal" aparecen cuando entran en pantalla.
+   (Sin JavaScript o con "reducir movimiento", se ven siempre: ver el CSS.) */
+function initReveal() {
+    const bloques = document.querySelectorAll('.reveal');
+    if (bloques.length === 0) return;
+
+    if (!('IntersectionObserver' in window)) {
+        bloques.forEach((b) => b.classList.add('is-visible'));
+        return;
+    }
+
+    const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('is-visible');
+            observador.unobserve(e.target);
+            // Terminada la aparición, se saca la demora para que el hover responda al instante
+            setTimeout(() => { e.target.style.transitionDelay = ''; e.target.classList.add('is-done'); }, 1000);
+        });
+    }, { threshold: 0.15 });
+
+    bloques.forEach((b, i) => {
+        b.style.transitionDelay = `${(i % 4) * 80}ms`;   // pequeña escalera entre bloques
+        observador.observe(b);
+    });
+}
+
 /* ---------- Inicio ---------- */
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initTestimonials();
+    initReveal();
 });
