@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zagwodzki-propiedades",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    // La raíz del repo es el sitio estático; lo que NO debe publicarse
+    // (src, config, etc.) se excluye en .assetsignore
+    "directory": "./",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Rutas en las que corre el Worker ANTES de buscar un archivo estático
+    "run_worker_first": ["/sitemap.xml", "/propiedad", "/propiedad/*"]
+  }
+  // Opcional: para pisar la conexión a Supabase sin tocar el código,
+  // definí SUPABASE_URL y SUPABASE_KEY en Settings > Variables del Worker.
+}

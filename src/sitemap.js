@@ -3,7 +3,7 @@
    Páginas fijas + una URL por cada propiedad publicada.
    Reemplaza al sitemap.xml estático (que hay que borrar).
    ========================================================== */
-import { SITIO, supabaseGet, rutaPropiedad, esc } from "./_lib/propiedades.js";
+import { SITIO, supabaseGet, rutaPropiedad, esc } from "./lib/propiedades.js";
 
 const FIJAS = ["/", "/propiedades", "/nosotros", "/contacto"];
 

@@ -16,7 +16,7 @@
 import {
     SITIO, NOMBRE, supabaseGet, rutaPropiedad, idsDeRuta, esc, precioTexto,
     imagenes, descripcionCorta, datosEstructurados, paginaEstatica
-} from "../_lib/propiedades.js";
+} from "./lib/propiedades.js";
 
 async function noEncontrada(env, url) {
     const base = await paginaEstatica(env, url.origin, "/404.html");

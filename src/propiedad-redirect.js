@@ -3,7 +3,7 @@
    Se redirigen (301) a la URL nueva  /propiedad/12-titulo
    para no perder los links ya compartidos ni lo que Google ya conoce.
    ========================================================== */
-import { supabaseGet, rutaPropiedad, paginaEstatica } from "./_lib/propiedades.js";
+import { supabaseGet, rutaPropiedad, paginaEstatica } from "./lib/propiedades.js";
 
 export async function onRequestGet({ request, env }) {
     const url = new URL(request.url);

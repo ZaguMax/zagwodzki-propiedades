@@ -1,0 +1,13 @@
+# Archivos del repo que NO se publican como sitio estático
+src
+node_modules
+.wrangler
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+package.json
+package-lock.json
+README.md
+# el sitemap ahora es dinámico (src/sitemap.js)
+sitemap.xml
