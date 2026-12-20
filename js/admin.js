@@ -3,6 +3,7 @@
    - Login con Supabase Auth
    - Listado, alta, edición y baja de propiedades
    - Subida de fotos y videos a Storage (bucket "fotos")
+   - Encuadre de cada foto (js/encuadre.js; se guarda en media.encuadre)
    Requiere supabase-config.js y haber corrido supabase/02-admin.sql
    ========================================================== */
 
@@ -180,15 +181,20 @@ async function subirArchivo(item) {
 function dibujarMedia() {
     $("media-list").innerHTML = items.map((m, i) => {
         let preview;
-        if (m.tipo === "imagen") preview = `<img src="${esc(m.preview || m.url)}" alt="">`;
+        if (m.tipo === "imagen") preview = `<span class="enc-mini">${imagenEncuadrada(m.preview || m.url, m.encuadre, "")}</span>`;
         else if (m.tipo === "youtube") preview = `<img src="https://img.youtube.com/vi/${esc(m.url)}/hqdefault.jpg" alt="">`;
         else preview = `<span class="media-video"><i class="fas fa-film"></i></span>`;
         const etiqueta = m.tipo === "youtube" ? "YouTube" : m.tipo === "video" ? "Video" : "Foto";
+        const conEncuadre = m.tipo === "imagen" && encuadreValido(m.encuadre);
+        const botonEncuadre = m.tipo === "imagen"
+            ? `<button type="button" class="btn-encuadre${conEncuadre ? " con-encuadre" : ""}" data-encuadre="${i}" aria-label="Encuadre" title="Elegir qué zona de la foto se ve"><i class="fas fa-crop-simple"></i></button>`
+            : "";
         return `
             <li>
                 ${preview}
-                <span class="media-label">${i === 0 ? "Portada · " : ""}${etiqueta}${m.file ? " (nuevo)" : ""}</span>
+                <span class="media-label">${i === 0 ? "Portada · " : ""}${etiqueta}${m.file ? " (nuevo)" : ""}${conEncuadre ? " · con encuadre" : ""}</span>
                 <span class="media-btns">
+                    ${botonEncuadre}
                     <button type="button" data-subir="${i}" aria-label="Subir"${i === 0 ? " disabled" : ""}><i class="fas fa-arrow-up"></i></button>
                     <button type="button" data-bajar="${i}" aria-label="Bajar"${i === items.length - 1 ? " disabled" : ""}><i class="fas fa-arrow-down"></i></button>
                     <button type="button" data-quitar="${i}" aria-label="Quitar"><i class="fas fa-times"></i></button>
@@ -197,10 +203,21 @@ function dibujarMedia() {
     }).join("");
 }
 
+/* Abre el editor de encuadre para una foto de la lista */
+async function editarEncuadreDe(i) {
+    const m = items[i];
+    if (!m || m.tipo !== "imagen") return;
+    const resultado = await editarEncuadre(m.preview || m.url, m.encuadre);
+    if (resultado === undefined) return;        // canceló
+    m.encuadre = resultado;                     // null = quitar el encuadre
+    dibujarMedia();
+}
+
 $("media-list").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if (d.encuadre !== undefined) return editarEncuadreDe(+d.encuadre);
     if (d.subir) { const i = +d.subir; [items[i - 1], items[i]] = [items[i], items[i - 1]]; }
     if (d.bajar) { const i = +d.bajar; [items[i + 1], items[i]] = [items[i], items[i + 1]]; }
     if (d.quitar) {
@@ -260,7 +277,7 @@ async function abrirFormulario(id = null) {
         f.publicada.checked = p.publicada;
         f.destacada.checked = p.destacada;
         items = (p.media || []).sort((a, b) => a.orden - b.orden)
-            .map((m) => ({ id: m.id, tipo: m.tipo, url: m.url }));
+            .map((m) => ({ id: m.id, tipo: m.tipo, url: m.url, encuadre: m.encuadre || null }));
     }
     dibujarMedia();
 }
@@ -310,7 +327,12 @@ $("form").addEventListener("submit", async (e) => {
         const { error: errDel } = await db.from("media").delete().eq("propiedad_id", id);
         if (errDel) throw errDel;
         if (items.length) {
-            const filas = items.map((m, i) => ({ propiedad_id: id, tipo: m.tipo, url: m.url, orden: i }));
+            // "encuadre" solo se manda si alguna foto lo usa (así guarda igual aunque falte la columna)
+            const hayEncuadre = items.some((m) => m.encuadre);
+            const filas = items.map((m, i) => ({
+                propiedad_id: id, tipo: m.tipo, url: m.url, orden: i,
+                ...(hayEncuadre ? { encuadre: m.tipo === "imagen" ? m.encuadre || null : null } : {})
+            }));
             const { error } = await db.from("media").insert(filas);
             if (error) throw error;
         }
@@ -322,7 +344,9 @@ $("form").addEventListener("submit", async (e) => {
         cargarLista();
     } catch (err) {
         console.error(err);
-        mensaje("form-msg", "No se pudo guardar: " + (err.message || err), "error");
+        const sinColumna = /encuadre/i.test(err.message || "");
+        mensaje("form-msg", "No se pudo guardar: " + (err.message || err) +
+            (sinColumna ? " (falta correr el SQL 03-encuadre.sql en Supabase)" : ""), "error");
     } finally {
         btn.disabled = false;
     }

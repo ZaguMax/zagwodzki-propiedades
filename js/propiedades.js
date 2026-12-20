@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const { data, error } = await db
         .from("propiedades")
-        .select("*, media(url, tipo, orden)")
+        .select("*, media(*)")
         .eq("publicada", true)
         .order("created_at", { ascending: false });
 

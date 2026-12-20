@@ -15,7 +15,7 @@
    ========================================================== */
 import {
     SITIO, NOMBRE, supabaseGet, rutaPropiedad, idsDeRuta, esc, precioTexto,
-    imagenes, descripcionCorta, datosEstructurados, paginaEstatica
+    imagenes, primeraFoto, imagenEncuadrada, descripcionCorta, datosEstructurados, paginaEstatica
 } from "./lib/propiedades.js";
 
 async function noEncontrada(env, url) {
@@ -120,9 +120,10 @@ export async function onRequestGet({ request, params, env }) {
         .on("#description", { element: (el) => el.setInnerContent(p.descripcion || "") })
         .on("#slide", {
             element: (el) => {
-                if (fotos[0]) {
+                const portada = primeraFoto(p);
+                if (portada) {
                     el.setInnerContent(
-                        `<img src="${esc(fotos[0])}" alt="${esc(p.titulo)}" fetchpriority="high">`,
+                        imagenEncuadrada(portada.url, portada.encuadre, p.titulo, 'fetchpriority="high"'),
                         { html: true });
                 }
             }

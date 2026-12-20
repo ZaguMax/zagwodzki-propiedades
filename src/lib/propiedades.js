@@ -77,6 +77,39 @@ export function imagenes(p) {
         .map((m) => m.url);
 }
 
+/* Primera foto (con su encuadre), para dibujar la portada de la ficha */
+export function primeraFoto(p) {
+    return (p.media || [])
+        .slice()
+        .sort((a, b) => a.orden - b.orden)
+        .find((m) => m.tipo === "imagen" && /^https?:\/\//.test(m.url)) || null;
+}
+
+/* Encuadre de una foto (columna media.encuadre). Misma lógica que imagenEncuadrada()
+   en js/supabase-config.js; los estilos están en el bloque ".enc" de css/styles.css.
+     null                              -> foto centrada y recortada, como siempre
+     { m: "recorte", x, y, w, h, a }   -> zona elegida (valores de 0 a 1 sobre la foto)
+     { m: "entera", f: "#000000" }     -> foto completa con barras de ese color */
+export function encuadreValido(enc) {
+    if (!enc || typeof enc !== "object") return null;
+    const num = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
+    if (enc.m === "entera" && /^#[0-9a-f]{6}$/i.test(enc.f || "")) return enc;
+    if (enc.m === "recorte" && num(enc.x, 0, 1) && num(enc.y, 0, 1) && num(enc.w, 0.01, 1) &&
+        num(enc.h, 0.01, 1) && num(enc.a, 0.05, 20)) return enc;
+    return null;
+}
+
+export function imagenEncuadrada(url, encuadre, alt = "", attrs = "") {
+    const enc = encuadreValido(encuadre);
+    const base = `src="${esc(url)}" alt="${esc(alt)}" ${attrs}`;
+    if (!enc) return `<img ${base}>`;
+    if (enc.m === "entera") {
+        return `<img ${base} style="object-fit:contain;background:${enc.f}">`;
+    }
+    const vars = `--a:${enc.a};--cx:${enc.x + enc.w / 2};--cy:${enc.y + enc.h / 2};--w:${enc.w};--h:${enc.h}`;
+    return `<span class="enc" style="${vars}"><img class="enc-img" ${base}></span>`;
+}
+
 /* Descripción corta para Google y para la vista previa de WhatsApp */
 export function descripcionCorta(p) {
     const tipo = p.tipo || "Propiedad";

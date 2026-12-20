@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="css/styles.css?v=202612201840">
+    <link rel="stylesheet" href="css/styles.css?v=202612202100">
     <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body class="admin">
@@ -181,9 +181,64 @@
 
     </main>
 
+    <!-- Editor de encuadre de fotos (lo maneja js/encuadre.js) -->
+    <div class="enc-modal" id="enc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="enc-titulo">
+        <div class="enc-panel">
+            <h3 id="enc-titulo">Encuadre de la foto</h3>
+            <p class="hint">Elegí qué parte de la foto se ve en las tarjetas y en la portada. Al abrir la foto se sigue viendo entera.</p>
+
+            <div class="enc-modos">
+                <button type="button" data-modo="recorte">Elegir zona</button>
+                <button type="button" data-modo="entera">Foto entera con barras</button>
+            </div>
+
+            <div class="enc-stage-wrap">
+                <div class="enc-stage" id="enc-stage">
+                    <img id="enc-img" alt="">
+                    <div class="enc-box" id="enc-box">
+                        <i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i>
+                    </div>
+                </div>
+            </div>
+
+            <label class="enc-tamano" id="enc-tamano">
+                <span>Tamaño de la zona</span>
+                <input type="range" id="enc-zoom" min="15" max="100" value="100">
+            </label>
+
+            <div class="enc-colores" id="enc-colores" hidden>
+                <span>Color de las barras:</span>
+                <button type="button" data-color="#000000" style="background:#000000" aria-label="Negro"></button>
+                <button type="button" data-color="#ffffff" style="background:#ffffff" aria-label="Blanco"></button>
+                <button type="button" data-color="#f4f6fb" style="background:#f4f6fb" aria-label="Gris claro"></button>
+                <button type="button" data-color="#062452" style="background:#062452" aria-label="Azul"></button>
+                <input type="color" id="enc-color" value="#000000" aria-label="Otro color">
+            </div>
+
+            <div class="enc-previas">
+                <figure>
+                    <div class="enc-previa" id="enc-prev-tarjeta" style="aspect-ratio: 1.6"></div>
+                    <figcaption>Así se ve en las tarjetas</figcaption>
+                </figure>
+                <figure>
+                    <div class="enc-previa" id="enc-prev-ficha" style="aspect-ratio: 16 / 9"></div>
+                    <figcaption>Así se ve en la ficha</figcaption>
+                </figure>
+            </div>
+
+            <div class="enc-acciones">
+                <button type="button" class="btn btn-outline btn-small" id="enc-quitar">Quitar encuadre</button>
+                <span class="enc-gap"></span>
+                <button type="button" class="btn btn-outline btn-small" id="enc-cancelar">Cancelar</button>
+                <button type="button" class="btn btn-small" id="enc-aplicar">Aplicar</button>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="js/supabase-config.js?v=202612201840"></script>
-    <script src="js/tema.js?v=202612201840"></script>
-    <script src="js/admin.js?v=202612201840"></script>
+    <script src="js/supabase-config.js?v=202612202100"></script>
+    <script src="js/tema.js?v=202612202100"></script>
+    <script src="js/encuadre.js?v=202612202100"></script>
+    <script src="js/admin.js?v=202612202100"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@ function esc(texto) {
 }
 
 /* Texto para URL: "Casa 3 amb. en Merlo" -> "casa-3-amb-en-merlo"
-   (misma lógica que slug() de functions/_lib/propiedades.js) */
+   (misma lógica que slug() de src/lib/propiedades.js) */
 function slug(texto) {
     return String(texto ?? "")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -47,14 +47,48 @@ function formatPrice(p) {
 const SIN_FOTO = "data:image/svg+xml;utf8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="100%" height="100%" fill="#ecf0f1"/><text x="50%" y="50%" fill="#999" font-family="sans-serif" font-size="28" text-anchor="middle">Sin foto</text></svg>');
 
+/* ---------- Encuadre de las fotos ----------
+   Cada foto puede tener un "encuadre" (columna media.encuadre) que dice qué zona mostrar
+   cuando la foto se ve recortada (tarjetas, portada de la ficha, miniaturas):
+     null                                  -> como siempre (centrada, recortada)
+     { m: "recorte", x, y, w, h, a }       -> zona elegida; x, y, w, h van de 0 a 1 sobre la foto
+                                              y "a" es ancho/alto de la foto original
+     { m: "entera", f: "#000000" }         -> la foto completa, con barras del color "f"
+   La foto original no se toca: al abrirla en pantalla completa siempre se ve entera.
+   (Misma lógica que imagenEncuadrada() en src/lib/propiedades.js; los estilos están en
+   el bloque ".enc" de css/styles.css.) */
+function encuadreValido(enc) {
+    if (!enc || typeof enc !== "object") return null;
+    const num = (v, min, max) => Number.isFinite(v) && v >= min && v <= max;
+    if (enc.m === "entera" && /^#[0-9a-f]{6}$/i.test(enc.f || "")) return enc;
+    if (enc.m === "recorte" && num(enc.x, 0, 1) && num(enc.y, 0, 1) && num(enc.w, 0.01, 1) &&
+        num(enc.h, 0.01, 1) && num(enc.a, 0.05, 20)) return enc;
+    return null;
+}
+
+function imagenEncuadrada(url, encuadre, alt = "", attrs = "") {
+    const enc = encuadreValido(encuadre);
+    const base = `src="${esc(url)}" alt="${esc(alt)}" ${attrs}`;
+    if (!enc) return `<img ${base}>`;
+    if (enc.m === "entera") {
+        return `<img ${base} style="object-fit:contain;background:${enc.f}">`;
+    }
+    const vars = `--a:${enc.a};--cx:${enc.x + enc.w / 2};--cy:${enc.y + enc.h / 2};--w:${enc.w};--h:${enc.h}`;
+    return `<span class="enc" style="${vars}"><img class="enc-img" ${base}></span>`;
+}
+
 /* Tarjetas de propiedad (las usan el inicio y el listado) */
-function portada(p) {
+function portadaMedia(p) {
     const media = (p.media || []).sort((a, b) => a.orden - b.orden);
     const foto = media.find((m) => m.tipo === "imagen");
-    if (foto) return foto.url;
+    if (foto) return { url: foto.url, encuadre: foto.encuadre };
     const yt = media.find((m) => m.tipo === "youtube");
-    if (yt) return `https://img.youtube.com/vi/${yt.url}/hqdefault.jpg`;
-    return SIN_FOTO;
+    if (yt) return { url: `https://img.youtube.com/vi/${yt.url}/hqdefault.jpg` };
+    return { url: SIN_FOTO };
+}
+
+function portada(p) {
+    return portadaMedia(p).url;
 }
 
 function tarjeta(p) {
@@ -69,7 +103,7 @@ function tarjeta(p) {
             <div class="property-img">
                 <span class="property-tag">${esc(p.operacion)}</span>
                 ${botonFavorito(p.id)}
-                <img src="${esc(portada(p))}" alt="${esc(p.titulo)}" loading="lazy" onload="this.classList.add('cargada')" onerror="this.classList.add('cargada')">
+                ${imagenEncuadrada(portadaMedia(p).url, portadaMedia(p).encuadre, p.titulo, `loading="lazy" onload="this.classList.add('cargada')" onerror="this.classList.add('cargada')"`)}
             </div>
             <div class="property-content">
                 <div class="property-price">${esc(formatPrice(p))}</div>

@@ -86,7 +86,7 @@ function initGallery(media) {
     let foco = null;
 
     function miniatura(m) {
-        if (m.tipo === "imagen") return `<img src="${esc(m.src)}" alt="">`;
+        if (m.tipo === "imagen") return imagenEncuadrada(m.src, m.encuadre, "");
         if (m.tipo === "youtube") return `<img src="https://img.youtube.com/vi/${esc(m.id)}/hqdefault.jpg" alt=""><i class="fas fa-play-circle"></i>`;
         return `<span class="thumb-video"><i class="fas fa-play-circle"></i></span>`;
     }
@@ -96,7 +96,7 @@ function initGallery(media) {
         const m = media[actual];
 
         if (m.tipo === "imagen") {
-            slide.innerHTML = `<img src="${esc(m.src)}" alt="Foto ${actual + 1}">`;
+            slide.innerHTML = imagenEncuadrada(m.src, m.encuadre, `Foto ${actual + 1}`);
             slide.classList.toggle("ampliable", fotos.length > 0 && m.src !== SIN_FOTO);
         } else if (m.tipo === "video") {
             slide.innerHTML = `<video src="${esc(m.src)}" controls playsinline></video>`;
@@ -266,7 +266,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const ids = idsDeLaUrl();
     if (ids.length === 0) return mostrarNoEncontrada("No encontramos esa propiedad");
 
-    // Si el servidor ya mandó los datos (functions/propiedad/[id].js) no hace falta pedirlos de nuevo
+    // Si el servidor ya mandó los datos (src/ficha.js) no hace falta pedirlos de nuevo
     let p = window.__PROP__ && ids.includes(window.__PROP__.id) ? window.__PROP__ : null;
 
     for (const id of ids) {
@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const media = (p.media || [])
         .sort((a, b) => a.orden - b.orden)
-        .map((m) => ({ tipo: m.tipo, src: m.url, id: m.url }));   // en YouTube, "url" guarda el ID del video
+        .map((m) => ({ tipo: m.tipo, src: m.url, id: m.url, encuadre: m.encuadre }));   // en YouTube, "url" guarda el ID del video
     if (media.length === 0) media.push({ tipo: "imagen", src: SIN_FOTO });
 
     fillInfo(p);
