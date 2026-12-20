@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=202612202013">
     <script>try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body>
@@ -80,6 +80,14 @@
                         <span class="tag-inline" id="tag"></span>
                         <h1 id="title"></h1>
                         <p class="property-address" id="address"></p>
+                        <div class="detail__actions">
+                            <button type="button" class="btn btn-outline fav-btn fav-btn--ficha" id="fav-ficha" aria-pressed="false" hidden>
+                                <i class="far fa-heart"></i> <span class="fav-txt">Guardar</span>
+                            </button>
+                            <button type="button" class="btn btn-outline" id="compartir" hidden>
+                                <i class="fas fa-share-alt"></i> <span id="compartir-txt">Compartir</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Datos principales -->
@@ -171,10 +179,11 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="js/supabase-config.js"></script>
-    <script src="js/tema.js"></script>
-    <script src="js/consultas.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/propiedad.js"></script>
+    <script src="js/supabase-config.js?v=202612202013"></script>
+    <script src="js/tema.js?v=202612202013"></script>
+    <script src="js/favoritos.js?v=202612202013"></script>
+    <script src="js/consultas.js?v=202612202013"></script>
+    <script src="js/app.js?v=202612202013"></script>
+    <script src="js/propiedad.js?v=202612202013"></script>
 </body>
 </html>

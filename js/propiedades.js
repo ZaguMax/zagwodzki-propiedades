@@ -1,23 +1,98 @@
 /* ==========================================================
    LISTADO DE PROPIEDADES (lee de Supabase) + filtros
+   Los filtros quedan guardados en la URL, así un link como
+   /propiedades?operacion=Alquiler&zona=Merlo&orden=precio-asc
+   se puede compartir y abre el listado ya filtrado.
    ========================================================== */
 
 let todas = [];   // todas las propiedades publicadas
 
+/* id del campo  ->  nombre en la URL */
+const FILTROS = {
+    "f-operacion": "operacion",
+    "f-tipo": "tipo",
+    "f-zona": "zona",
+    "f-dormitorios": "dorm",
+    "f-moneda": "moneda",
+    "f-min": "min",
+    "f-max": "max",
+    "f-orden": "orden"
+};
+
+const monedaDe = (p) => p.moneda || "USD";
+
+/* Rellena el selector de zonas con las que existen en las propiedades */
+function cargarZonas() {
+    const zonas = [...new Set(todas.map((p) => p.zona).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "es"));
+    $("f-zona").innerHTML = `<option value="">Todas</option>` +
+        zonas.map((z) => `<option value="${esc(z)}">${esc(z)}</option>`).join("");
+}
+
+/* Pasa lo que viene en la URL a los campos del formulario */
+function leerUrl() {
+    const params = new URLSearchParams(location.search);
+    Object.entries(FILTROS).forEach(([id, clave]) => {
+        if (params.has(clave)) $(id).value = params.get(clave);
+    });
+    $("f-fav").checked = params.get("fav") === "1";
+}
+
+/* Guarda en la URL los filtros que están en uso (sin recargar ni llenar el historial) */
+function guardarUrl() {
+    const params = new URLSearchParams();
+    Object.entries(FILTROS).forEach(([id, clave]) => {
+        if ($(id).value) params.set(clave, $(id).value);
+    });
+    if ($("f-fav").checked) params.set("fav", "1");
+    const qs = params.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+}
+
+function ordenar(lista, orden) {
+    if (orden !== "precio-asc" && orden !== "precio-desc") return lista;   // ya vienen por fecha
+    const signo = orden === "precio-asc" ? 1 : -1;
+    // Con monedas mezcladas no se pueden comparar números: primero USD, después ARS
+    return [...lista].sort((a, b) => {
+        if (monedaDe(a) !== monedaDe(b)) return monedaDe(a) === "USD" ? -1 : 1;
+        return signo * ((Number(a.precio) || 0) - (Number(b.precio) || 0));
+    });
+}
+
 function aplicarFiltros() {
     const operacion = $("f-operacion").value;
     const tipo = $("f-tipo").value;
+    const zona = $("f-zona").value;
     const dorm = Number($("f-dormitorios").value);
+    const min = $("f-min").value === "" ? null : Number($("f-min").value);
+    const max = $("f-max").value === "" ? null : Number($("f-max").value);
+    const soloFav = $("f-fav").checked;
+    const favs = soloFav ? leerFavoritos() : [];
 
-    const lista = todas.filter((p) =>
+    // Un precio solo tiene sentido en una moneda: si no eligieron, se usa USD
+    if ((min !== null || max !== null) && !$("f-moneda").value) $("f-moneda").value = "USD";
+    const moneda = $("f-moneda").value;
+
+    let lista = todas.filter((p) =>
         (!operacion || p.operacion === operacion) &&
         (!tipo || p.tipo === tipo) &&
-        (!dorm || (p.dormitorios || 0) >= dorm));
+        (!zona || p.zona === zona) &&
+        (!dorm || (p.dormitorios || 0) >= dorm) &&
+        (!moneda || monedaDe(p) === moneda) &&
+        (min === null || Number(p.precio) >= min) &&
+        (max === null || Number(p.precio) <= max) &&
+        (!soloFav || favs.includes(p.id)));
+
+    lista = ordenar(lista, $("f-orden").value);
 
     $("lista").innerHTML = lista.map(tarjeta).join("");
     $("resultados").textContent = lista.length === 1
         ? "1 propiedad encontrada" : `${lista.length} propiedades encontradas`;
     $("vacio").hidden = lista.length > 0;
+    $("vacio").textContent = soloFav && todas.length > 0
+        ? "Todavía no guardaste favoritos con esos filtros. Tocá el corazón de una propiedad para guardarla."
+        : "No hay propiedades con esos filtros.";
+    guardarUrl();
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -36,17 +111,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
     todas = data;
+    cargarZonas();
+    leerUrl();   // después de cargar las zonas, para poder elegir una desde la URL
 
-    // Permite entrar con un filtro desde otro link: propiedades.html?operacion=Alquiler
-    const params = new URLSearchParams(location.search);
-    if (params.get("operacion")) $("f-operacion").value = params.get("operacion");
-    if (params.get("tipo")) $("f-tipo").value = params.get("tipo");
+    // Los selects y el checkbox filtran al instante; los precios, al dejar de escribir
+    Object.keys(FILTROS).filter((id) => id !== "f-min" && id !== "f-max").concat("f-fav")
+        .forEach((id) => $(id).addEventListener("change", aplicarFiltros));
+    let espera;
+    ["f-min", "f-max"].forEach((id) => $(id).addEventListener("input", () => {
+        clearTimeout(espera);
+        espera = setTimeout(aplicarFiltros, 300);
+    }));
 
-    ["f-operacion", "f-tipo", "f-dormitorios"].forEach((id) =>
-        $(id).addEventListener("change", aplicarFiltros));
     $("f-limpiar").addEventListener("click", () => {
-        ["f-operacion", "f-tipo", "f-dormitorios"].forEach((id) => ($(id).value = ""));
+        Object.keys(FILTROS).forEach((id) => ($(id).value = ""));
+        $("f-fav").checked = false;
         aplicarFiltros();
+    });
+
+    // Si estás viendo solo favoritos y sacás uno, se actualiza la lista
+    document.addEventListener("favoritos:cambio", () => {
+        if ($("f-fav").checked) aplicarFiltros();
     });
 
     aplicarFiltros();

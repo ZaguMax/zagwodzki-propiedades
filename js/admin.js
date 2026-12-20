@@ -126,7 +126,10 @@ async function borrarArchivos(urls) {
     if (rutas.length) await db.storage.from(BUCKET).remove(rutas);
 }
 
-/* Achica las fotos del celular (suelen pesar 5-10 MB) a un máximo de 1600 px */
+/* Achica las fotos del celular (suelen pesar 5-10 MB) a un máximo de 1600 px
+   y las convierte a WebP, que pesa bastante menos que JPG con la misma calidad.
+   Si el navegador no sabe guardar WebP, usa JPG. Si el resultado pesa más que
+   la foto original, se sube la original. */
 function achicarImagen(file, max = 1600) {
     return new Promise((resolve) => {
         if (!file.type.startsWith("image/") || file.type === "image/gif") return resolve(file);
@@ -137,18 +140,33 @@ function achicarImagen(file, max = 1600) {
             canvas.width = Math.round(img.width * escala);
             canvas.height = Math.round(img.height * escala);
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.85);
             URL.revokeObjectURL(img.src);
+
+            canvas.toBlob((webp) => {
+                if (webp && webp.type === "image/webp") {
+                    return resolve(webp.size < file.size || escala < 1 ? webp : file);
+                }
+                // Navegador sin soporte de WebP (devuelve PNG): se prueba con JPG
+                canvas.toBlob((jpg) => resolve(jpg || file), "image/jpeg", 0.85);
+            }, "image/webp", 0.82);
         };
         img.onerror = () => resolve(file);
         img.src = URL.createObjectURL(file);
     });
 }
 
+/* Extensión que corresponde al archivo que se va a subir */
+function extensionDe(blob, nombreOriginal) {
+    if (blob.type === "image/webp") return ".webp";
+    if (blob.type === "image/jpeg") return ".jpg";
+    const m = nombreOriginal.match(/\.\w+$/);
+    return m ? m[0] : "";
+}
+
 async function subirArchivo(item) {
     const archivo = await achicarImagen(item.file);
     const limpio = item.file.name.normalize("NFD").replace(/[^\w.\-]+/g, "_");
-    const nombre = (item.tipo === "imagen" ? limpio.replace(/\.\w+$/, "") + ".jpg" : limpio);
+    const nombre = (item.tipo === "imagen" ? limpio.replace(/\.\w+$/, "") + extensionDe(archivo, limpio) : limpio);
     const ruta = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${nombre}`;
 
     const { error } = await db.storage.from(BUCKET).upload(ruta, archivo, {

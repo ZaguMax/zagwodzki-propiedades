@@ -8,7 +8,7 @@ const WHATSAPP = WHATSAPP_NUMERO;   // el número se cambia en js/consultas.js
 
 /* ---------- Datos de la propiedad ---------- */
 function fillInfo(p) {
-    document.title = `${p.titulo} - Zagwodzki Propiedades`;
+    document.title = `${p.titulo} - ${formatPrice(p)} | Zagwodzki Propiedades`;
     $("crumb").textContent = p.titulo;
     $("tag").textContent = p.operacion;
     $("title").textContent = p.titulo;
@@ -60,10 +60,30 @@ function fillWhatsapp(p) {
     $("whatsapp").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
 }
 
-/* ---------- Galería (fotos y videos en rueda) ---------- */
+/* ---------- Galería (fotos y videos en rueda) + pantalla completa ---------- */
 function initGallery(media) {
     let actual = 0;
     const slide = $("slide");
+
+    // Pantalla completa (solo para fotos). Se crea una vez y se reutiliza.
+    const lb = document.createElement("div");
+    lb.className = "lightbox";
+    lb.hidden = true;
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Fotos en pantalla completa");
+    lb.innerHTML = `
+        <button type="button" class="lightbox__close" aria-label="Cerrar"><i class="fas fa-times"></i></button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+        <img class="lightbox__img" alt="">
+        <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+        <span class="lightbox__counter"></span>`;
+    document.body.appendChild(lb);
+    const lbImg = lb.querySelector(".lightbox__img");
+    const lbContador = lb.querySelector(".lightbox__counter");
+    const fotos = media.map((m, i) => i).filter((i) => media[i].tipo === "imagen");
+    let abierto = false;
+    let foco = null;
 
     function miniatura(m) {
         if (m.tipo === "imagen") return `<img src="${esc(m.src)}" alt="">`;
@@ -77,17 +97,76 @@ function initGallery(media) {
 
         if (m.tipo === "imagen") {
             slide.innerHTML = `<img src="${esc(m.src)}" alt="Foto ${actual + 1}">`;
+            slide.classList.toggle("ampliable", fotos.length > 0 && m.src !== SIN_FOTO);
         } else if (m.tipo === "video") {
             slide.innerHTML = `<video src="${esc(m.src)}" controls playsinline></video>`;
+            slide.classList.remove("ampliable");
         } else if (m.tipo === "youtube") {
             slide.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(m.id)}" title="Video" allowfullscreen></iframe>`;
+            slide.classList.remove("ampliable");
         }
 
         $("counter").textContent = `${actual + 1} / ${media.length}`;
         document.querySelectorAll(".thumb").forEach((t, n) =>
             t.classList.toggle("active", n === actual));
+        if (abierto) pintarLightbox();
     }
 
+    /* ----- pantalla completa ----- */
+    function pintarLightbox() {
+        const m = media[actual];
+        lbImg.src = m.src;
+        lbImg.alt = `Foto ${actual + 1}`;
+        const pos = fotos.indexOf(actual) + 1;
+        lbContador.textContent = `${pos} / ${fotos.length}`;
+        const varias = fotos.length > 1;
+        lb.querySelector(".lightbox__nav--prev").hidden = !varias;
+        lb.querySelector(".lightbox__nav--next").hidden = !varias;
+    }
+
+    // Salta a la foto anterior/siguiente, salteando los videos
+    function pasoLightbox(dir) {
+        let i = actual;
+        for (let n = 0; n < media.length; n++) {
+            i = (i + dir + media.length) % media.length;
+            if (media[i].tipo === "imagen") return mostrar(i);
+        }
+    }
+
+    function abrirLightbox() {
+        if (media[actual].tipo !== "imagen" || media[actual].src === SIN_FOTO) return;
+        foco = document.activeElement;
+        abierto = true;
+        lb.hidden = false;
+        document.body.classList.add("sin-scroll");
+        pintarLightbox();
+        lb.querySelector(".lightbox__close").focus();
+    }
+
+    function cerrarLightbox() {
+        abierto = false;
+        lb.hidden = true;
+        document.body.classList.remove("sin-scroll");
+        if (foco && foco.focus) foco.focus();
+    }
+
+    slide.addEventListener("click", (e) => {
+        if (e.target.tagName === "IMG") abrirLightbox();
+    });
+    lb.querySelector(".lightbox__close").addEventListener("click", cerrarLightbox);
+    lb.querySelector(".lightbox__nav--prev").addEventListener("click", () => pasoLightbox(-1));
+    lb.querySelector(".lightbox__nav--next").addEventListener("click", () => pasoLightbox(1));
+    // Tocar el fondo negro (no la foto ni los botones) también cierra
+    lb.addEventListener("click", (e) => { if (e.target === lb) cerrarLightbox(); });
+
+    let lbInicioX = 0;
+    lb.addEventListener("touchstart", (e) => (lbInicioX = e.touches[0].clientX), { passive: true });
+    lb.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - lbInicioX;
+        if (Math.abs(dx) > 50) pasoLightbox(dx < 0 ? 1 : -1);
+    });
+
+    /* ----- miniaturas y flechas de la galería ----- */
     $("thumbs").innerHTML = media
         .map((m, i) => `<button class="thumb" data-i="${i}" aria-label="Ver ${i + 1}">${miniatura(m)}</button>`)
         .join("");
@@ -99,8 +178,14 @@ function initGallery(media) {
     $("prev").addEventListener("click", () => mostrar(actual - 1));
     $("next").addEventListener("click", () => mostrar(actual + 1));
 
-    // Teclado: flechas izquierda y derecha
+    // Teclado: flechas para pasar, Esc para cerrar la pantalla completa
     document.addEventListener("keydown", (e) => {
+        if (abierto) {
+            if (e.key === "Escape") cerrarLightbox();
+            if (e.key === "ArrowLeft") pasoLightbox(-1);
+            if (e.key === "ArrowRight") pasoLightbox(1);
+            return;
+        }
         if (e.key === "ArrowLeft") mostrar(actual - 1);
         if (e.key === "ArrowRight") mostrar(actual + 1);
     });
@@ -121,6 +206,34 @@ function initGallery(media) {
     mostrar(0);
 }
 
+/* ---------- Guardar y compartir ---------- */
+function initAcciones(p) {
+    const fav = $("fav-ficha");
+    fav.dataset.fav = p.id;
+    pintarFavorito(fav, esFavorito(p.id));
+    fav.hidden = false;
+
+    const btn = $("compartir");
+    btn.hidden = false;
+    btn.addEventListener("click", async () => {
+        const enlace = location.origin + urlPropiedad(p);
+        const datos = { title: p.titulo, text: `${p.titulo} - ${formatPrice(p)}`, url: enlace };
+        try {
+            if (navigator.share) {
+                await navigator.share(datos);          // celular: abre el menú de compartir
+                return;
+            }
+            await navigator.clipboard.writeText(enlace);   // compu: copia el link
+            $("compartir-txt").textContent = "¡Link copiado!";
+            setTimeout(() => ($("compartir-txt").textContent = "Compartir"), 2000);
+        } catch (e) {
+            // La persona canceló el menú de compartir: no hay nada que hacer
+            if (e && e.name === "AbortError") return;
+            window.prompt("Copiá este link:", enlace);
+        }
+    });
+}
+
 function mostrarNoEncontrada(mensaje) {
     $("detalle").innerHTML = `
         <div class="not-found">
@@ -130,23 +243,38 @@ function mostrarNoEncontrada(mensaje) {
 }
 
 /* ---------- Inicio ---------- */
+
+/* El id viene en la ruta (/propiedad/12-casa-en-merlo) o, en los links
+   viejos, como ?id=12 */
+function idDeLaUrl() {
+    const m = location.pathname.match(/\/propiedad\/(\d+)/);
+    if (m) return Number(m[1]);
+    return Number(new URLSearchParams(location.search).get("id"));
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
-    const id = Number(new URLSearchParams(location.search).get("id"));
+    const id = idDeLaUrl();
     if (!id) return mostrarNoEncontrada("No encontramos esa propiedad");
 
-    // Pide a la base de datos la propiedad y sus fotos/videos
-    const { data: p, error } = await db
-        .from("propiedades")
-        .select("*, media(*)")
-        .eq("id", id)
-        .eq("publicada", true)
-        .maybeSingle();
+    // Si el servidor ya mandó los datos (functions/propiedad/[id].js) no hace falta pedirlos de nuevo
+    let p = window.__PROP__ && window.__PROP__.id === id ? window.__PROP__ : null;
 
-    if (error) {
-        console.error(error);
-        return mostrarNoEncontrada("No pudimos cargar la propiedad. Intentá de nuevo más tarde.");
+    if (!p) {
+        // Pide a la base de datos la propiedad y sus fotos/videos
+        const { data, error } = await db
+            .from("propiedades")
+            .select("*, media(*)")
+            .eq("id", id)
+            .eq("publicada", true)
+            .maybeSingle();
+
+        if (error) {
+            console.error(error);
+            return mostrarNoEncontrada("No pudimos cargar la propiedad. Intentá de nuevo más tarde.");
+        }
+        if (!data) return mostrarNoEncontrada("No encontramos esa propiedad");
+        p = data;
     }
-    if (!p) return mostrarNoEncontrada("No encontramos esa propiedad");
 
     const media = (p.media || [])
         .sort((a, b) => a.orden - b.orden)
@@ -156,6 +284,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     fillInfo(p);
     fillMap(p);
     fillWhatsapp(p);
-    window.propiedadActual = { titulo: p.titulo, precio: formatPrice(p), url: location.href };   // lo usa consultas.js
+    window.propiedadActual = { titulo: p.titulo, precio: formatPrice(p), url: location.origin + urlPropiedad(p) };   // lo usa consultas.js
     initGallery(media);
+    initAcciones(p);
 });

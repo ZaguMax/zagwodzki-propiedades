@@ -19,6 +19,24 @@ function esc(texto) {
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/* Texto para URL: "Casa 3 amb. en Merlo" -> "casa-3-amb-en-merlo"
+   (misma lógica que slug() de functions/_lib/propiedades.js) */
+function slug(texto) {
+    return String(texto ?? "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 60)
+        .replace(/-+$/g, "");
+}
+
+/* Dirección de la ficha de una propiedad: /propiedad/12-casa-en-merlo */
+function urlPropiedad(p) {
+    const s = slug(p.titulo);
+    return `/propiedad/${Number(p.id)}${s ? "-" + s : ""}`;
+}
+
 function formatPrice(p) {
     const monto = Number(p.precio).toLocaleString("es-AR");
     return `${p.moneda || "USD"} ${monto}${p.periodo ? " " + p.periodo : ""}`;
@@ -49,11 +67,12 @@ function tarjeta(p) {
         <article class="property-card">
             <div class="property-img">
                 <span class="property-tag">${esc(p.operacion)}</span>
+                ${botonFavorito(p.id)}
                 <img src="${esc(portada(p))}" alt="${esc(p.titulo)}" loading="lazy" onload="this.classList.add('cargada')" onerror="this.classList.add('cargada')">
             </div>
             <div class="property-content">
                 <div class="property-price">${esc(formatPrice(p))}</div>
-                <h3><a href="propiedad.html?id=${Number(p.id)}">${esc(p.titulo)}</a></h3>
+                <h3><a href="${urlPropiedad(p)}">${esc(p.titulo)}</a></h3>
                 <p class="property-address"><i class="fas fa-map-marker-alt"></i> ${esc([p.direccion, p.zona].filter(Boolean).join(", "))}</p>
                 <div class="property-features">${datos}</div>
             </div>

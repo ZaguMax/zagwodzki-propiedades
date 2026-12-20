@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Esta página se puede mostrar en cualquier dirección: los links se arman desde la raíz -->
+    <base href="/">
+    <title>Página no encontrada | Zagwodzki Propiedades</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/styles.css?v=202612202013">
+    <script>try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo">
+                <img class="logo-light" src="img/logo.png" alt="Zagwodzki Propiedades" width="497" height="120">
+                <img class="logo-dark" src="img/logo-dark.png" alt="" width="497" height="120">
+            </a>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="propiedades.html">Propiedades</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar a modo oscuro" title="Modo oscuro">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="container error-page">
+            <div class="error-page__code">404</div>
+            <h1>No encontramos esta página</h1>
+            <p>Puede que el link esté mal escrito o que la propiedad ya no esté publicada.</p>
+            <a href="propiedades.html" class="btn">Ver propiedades</a>
+            <a href="index.html" class="btn btn-outline">Ir al inicio</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer-col">
+                    <h4>Zagwodzki Propiedades</h4>
+                    <p>Una inmobiliaria cercana, para ayudarte a encontrar el lugar donde querés estar.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="propiedades.html">Propiedades</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Nuestras redes</h4>
+                    <p>Seguinos y escribinos por donde te quede más cómodo.</p>
+                    <div class="social-icons">
+                        <a href="https://wa.me/5491163599314" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.facebook.com/adrian.zagwodzki" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/zagpropiedades" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Suscríbete</h4>
+                    <p>Recibe las últimas propiedades y noticias en tu correo.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Tu correo electrónico" required>
+                        <label class="consent">
+                            <input type="checkbox" required>
+                            <span>Acepto recibir novedades de Zagwodzki Propiedades por email</span>
+                        </label>
+                        <button type="submit" class="btn">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Zagwodzki Propiedades. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/tema.js?v=202612202013"></script>
+    <script src="js/app.js?v=202612202013"></script>
+</body>
+</html>
