@@ -47,10 +47,8 @@ function fillMap(p) {
         document.querySelectorAll("[data-mapa]").forEach((el) => (el.hidden = true));
         return;
     }
-    const d = 0.004;
-    const bbox = [p.lng - d, p.lat - d, p.lng + d, p.lat + d].join("%2C");
-    $("map").src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${p.lat}%2C${p.lng}`;
-    $("map-big").href = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=17/${p.lat}/${p.lng}`;
+    $("map").src = `https://www.google.com/maps?q=${p.lat},${p.lng}&z=16&hl=es&output=embed`;
+    $("map-big").href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
     $("map-route").href = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 }
 

@@ -2727,3 +2727,8 @@ body.sin-scroll {
     margin-top: 3px;
     flex-shrink: 0;
 }
+
+/* Mapa de Google en modo oscuro */
+:root[data-theme="dark"] .map iframe {
+    filter: invert(90%) hue-rotate(180deg);
+}
