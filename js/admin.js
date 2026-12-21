@@ -160,12 +160,12 @@ function estamparMarca(ctx, logo, ancho, alto) {
     ctx.restore();
 }
 
-/* Achica las fotos del celular (suelen pesar 5-10 MB) a un máximo de 1600 px,
+/* Achica las fotos del celular (suelen pesar 5-10 MB) a un máximo de 2400 px,
    les pone la marca de agua (si está tildada) y las convierte a WebP, que pesa
    bastante menos que JPG con la misma calidad. Si el navegador no sabe guardar
    WebP, usa JPG. Sin marca de agua, si el resultado pesa más que la foto
    original se sube la original. */
-async function achicarImagen(file, max = 1600) {
+async function achicarImagen(file, max = 2400) {
     if (!file.type.startsWith("image/") || file.type === "image/gif") return file;
     const conMarca = $("marca-agua").checked;
     const logo = conMarca ? await cargarLogoMarca() : null;
@@ -188,8 +188,8 @@ async function achicarImagen(file, max = 1600) {
                     return resolve(logo || webp.size < file.size || escala < 1 ? webp : file);
                 }
                 // Navegador sin soporte de WebP (devuelve PNG): se prueba con JPG
-                canvas.toBlob((jpg) => resolve(jpg || file), "image/jpeg", 0.85);
-            }, "image/webp", 0.82);
+                canvas.toBlob((jpg) => resolve(jpg || file), "image/jpeg", 0.9);
+            }, "image/webp", 0.9);
         };
         img.onerror = () => resolve(file);
         img.src = URL.createObjectURL(file);
