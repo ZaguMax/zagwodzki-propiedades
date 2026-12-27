@@ -49,6 +49,19 @@ function guardarUrl() {
     history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
 }
 
+/* En el celular los filtros van plegados: el botón muestra cuántos hay activos */
+function contarFiltros() {
+    const activos = Object.keys(FILTROS).filter((id) => id !== "f-orden" && $(id).value).length
+        + ($("f-fav").checked ? 1 : 0);
+    $("f-cantidad").textContent = activos;
+    $("f-cantidad").hidden = activos === 0;
+}
+
+function abrirFiltros(abierto) {
+    $("f-toggle").closest(".filters").classList.toggle("is-open", abierto);
+    $("f-toggle").setAttribute("aria-expanded", String(abierto));
+}
+
 function ordenar(lista, orden) {
     if (orden !== "precio-asc" && orden !== "precio-desc") return lista;   // ya vienen por fecha
     const signo = orden === "precio-asc" ? 1 : -1;
@@ -92,10 +105,22 @@ function aplicarFiltros() {
     $("vacio").textContent = soloFav && todas.length > 0
         ? "Todavía no guardaste favoritos con esos filtros. Tocá el corazón de una propiedad para guardarla."
         : "No hay propiedades con esos filtros.";
+    $("f-ver").textContent = lista.length === 1
+        ? "Ver 1 propiedad" : `Ver ${lista.length} propiedades`;
+    contarFiltros();
     guardarUrl();
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+    // Se conecta antes de cargar los datos, para que el botón responda enseguida
+    $("f-toggle").addEventListener("click", () =>
+        abrirFiltros($("f-toggle").getAttribute("aria-expanded") !== "true"));
+    $("f-ver").addEventListener("click", () => {
+        abrirFiltros(false);
+        $("f-toggle").focus({ preventScroll: true });
+        $("resultados").scrollIntoView({ block: "center" });
+    });
+
     $("lista").innerHTML = esqueletos(6);   // mientras carga
 
     const { data, error } = await db

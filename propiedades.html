@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/png" href="img/favicon.png">
-    <link rel="stylesheet" href="css/styles.css?v=202612202400">
+    <link rel="stylesheet" href="css/styles.css?v=202612271400">
     <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("tema");if(t==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 </head>
 <body>
@@ -67,63 +67,72 @@
 
         <section class="container section-block section-block--lift">
             <form class="filters" onsubmit="return false">
-                <label>Operación
-                    <select id="f-operacion">
-                        <option value="">Todas</option>
-                        <option>Venta</option>
-                        <option>Alquiler</option>
-                    </select>
-                </label>
-                <label>Tipo
-                    <select id="f-tipo">
-                        <option value="">Todos</option>
-                        <option>Casa</option>
-                        <option>Departamento</option>
-                        <option>PH</option>
-                        <option>Terreno</option>
-                        <option>Local</option>
-                        <option>Oficina</option>
-                    </select>
-                </label>
-                <label>Zona
-                    <select id="f-zona">
-                        <option value="">Todas</option>
-                    </select>
-                </label>
-                <label>Dormitorios
-                    <select id="f-dormitorios">
-                        <option value="">Todos</option>
-                        <option value="1">1 o más</option>
-                        <option value="2">2 o más</option>
-                        <option value="3">3 o más</option>
-                        <option value="4">4 o más</option>
-                    </select>
-                </label>
-                <label>Moneda
-                    <select id="f-moneda">
-                        <option value="">Cualquiera</option>
-                        <option>USD</option>
-                        <option>ARS</option>
-                    </select>
-                </label>
-                <label>Precio desde
-                    <input type="number" id="f-min" min="0" step="any" inputmode="numeric" placeholder="Mínimo">
-                </label>
-                <label>Precio hasta
-                    <input type="number" id="f-max" min="0" step="any" inputmode="numeric" placeholder="Máximo">
-                </label>
-                <label>Ordenar por
-                    <select id="f-orden">
-                        <option value="">Más nuevas</option>
-                        <option value="precio-asc">Menor precio</option>
-                        <option value="precio-desc">Mayor precio</option>
-                    </select>
-                </label>
-                <label class="filters__check">
-                    <input type="checkbox" id="f-fav">
-                    <span><i class="far fa-heart"></i> Solo mis favoritos</span>
-                </label>
-                <button type="button" class="btn btn-outline" id="f-limpiar">Limpiar</button>
+                <button type="button" class="filters__toggle" id="f-toggle" aria-expanded="false" aria-controls="f-panel">
+                    <i class="fas fa-sliders" aria-hidden="true"></i>
+                    <span>Filtros</span>
+                    <span class="filters__count" id="f-cantidad" hidden></span>
+                    <i class="fas fa-chevron-down filters__chevron" aria-hidden="true"></i>
+                </button>
+                <div class="filters__panel" id="f-panel">
+                    <label>Operación
+                        <select id="f-operacion">
+                            <option value="">Todas</option>
+                            <option>Venta</option>
+                            <option>Alquiler</option>
+                        </select>
+                    </label>
+                    <label>Tipo
+                        <select id="f-tipo">
+                            <option value="">Todos</option>
+                            <option>Casa</option>
+                            <option>Departamento</option>
+                            <option>PH</option>
+                            <option>Terreno</option>
+                            <option>Local</option>
+                            <option>Oficina</option>
+                        </select>
+                    </label>
+                    <label>Zona
+                        <select id="f-zona">
+                            <option value="">Todas</option>
+                        </select>
+                    </label>
+                    <label>Dormitorios
+                        <select id="f-dormitorios">
+                            <option value="">Todos</option>
+                            <option value="1">1 o más</option>
+                            <option value="2">2 o más</option>
+                            <option value="3">3 o más</option>
+                            <option value="4">4 o más</option>
+                        </select>
+                    </label>
+                    <label>Moneda
+                        <select id="f-moneda">
+                            <option value="">Cualquiera</option>
+                            <option>USD</option>
+                            <option>ARS</option>
+                        </select>
+                    </label>
+                    <label>Precio desde
+                        <input type="number" id="f-min" min="0" step="any" inputmode="numeric" placeholder="Mínimo">
+                    </label>
+                    <label>Precio hasta
+                        <input type="number" id="f-max" min="0" step="any" inputmode="numeric" placeholder="Máximo">
+                    </label>
+                    <label>Ordenar por
+                        <select id="f-orden">
+                            <option value="">Más nuevas</option>
+                            <option value="precio-asc">Menor precio</option>
+                            <option value="precio-desc">Mayor precio</option>
+                        </select>
+                    </label>
+                    <label class="filters__check">
+                        <input type="checkbox" id="f-fav">
+                        <span><i class="far fa-heart"></i> Solo mis favoritos</span>
+                    </label>
+                    <button type="button" class="btn btn-outline" id="f-limpiar">Limpiar</button>
+                    <button type="button" class="btn filters__ver" id="f-ver">Ver propiedades</button>
+                </div>
             </form>
 
             <p class="results-count" id="resultados">Cargando propiedades...</p>
@@ -187,10 +196,10 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-    <script src="js/supabase-config.js?v=202612202400"></script>
-    <script src="js/favoritos.js?v=202612202400"></script>
-    <script src="js/tema.js?v=202612202400"></script>
-    <script src="js/app.js?v=202612202400"></script>
-    <script src="js/propiedades.js?v=202612202400"></script>
+    <script src="js/supabase-config.js?v=202612271400"></script>
+    <script src="js/favoritos.js?v=202612271400"></script>
+    <script src="js/tema.js?v=202612271400"></script>
+    <script src="js/app.js?v=202612271400"></script>
+    <script src="js/propiedades.js?v=202612271400"></script>
 </body>
 </html>
